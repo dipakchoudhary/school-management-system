@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Bird School - Fees Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #d4af37;
+            --primary-light: #ffed4e;
+            --secondary: #2c3e50;
+            --light: #f5f7fa;
+            --dark: #333;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        h1 {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+
+        .data-security-notice {
+            background: #e8f4fd;
+            border-left: 4px solid var(--info);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .class-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .class-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .class-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 250px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section, .data-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--secondary);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--info) 0%, #2ecc71 100%);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #e67e22 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #f1c40f 100%);
+            color: white;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .paid {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .pending {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .edit-btn {
+            background-color: var(--info);
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .installment-btn {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .gold-text {
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .installment-history {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .installment-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .installment-item:last-child {
+            border-bottom: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .installment-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .installment-form input {
+            flex: 1;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .data-backup {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .backup-btn {
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .export-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+        }
+
+        .import-btn {
+            background: var(--info);
+            color: white;
+            border: none;
+        }
+
+        .backup-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .auto-backup-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .status-indicator.off {
+            background: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🦅</div>
+                <div>
+                    <h1>Golden Bird School</h1>
+                    <p class="subtitle">Student Fee Management System</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="data-security-notice">
+            <div>
+                <strong>Data Protection Active:</strong> Your data is securely stored with multiple backup mechanisms
+            </div>
+            <div class="auto-backup-status">
+                <div class="status-indicator"></div>
+                <span>Auto-backup: ON</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="class-selector">
+                <div class="class-btn active" data-class="all">All Classes</div>
+                <div class="class-btn" data-class="1">1st Class</div>
+                <div class="class-btn" data-class="2">2nd Class</div>
+                <div class="class-btn" data-class="3">3rd Class</div>
+                <div class="class-btn" data-class="4">4th Class</div>
+                <div class="class-btn" data-class="5">5th Class</div>
+                <div class="class-btn" data-class="6">6th Class</div>
+                <div class="class-btn" data-class="7">7th Class</div>
+                <div class="class-btn" data-class="8">8th Class</div>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by student name...">
+                <button class="btn" id="searchBtn">Search</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Total Students</div>
+                <div class="stat-value" id="totalStudents">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Fees Collected</div>
+                <div class="stat-value gold-text" id="totalFees">₹0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Pending Fees</div>
+                <div class="stat-value" id="pendingFees">₹0</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2 class="section-title">Add Student Fee Record</h2>
+                <form id="feeForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentClass">Class</label>
+                        <select id="studentClass" required>
+                            <option value="">Select Class</option>
+                            <option value="1">1st Class</option>
+                            <option value="2">2nd Class</option>
+                            <option value="3">3rd Class</option>
+                            <option value="4">4th Class</option>
+                            <option value="5">5th Class</option>
+                            <option value="6">6th Class</option>
+                            <option value="7">7th Class</option>
+                            <option value="8">8th Class</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="totalFeeAmount">Total Fee Amount (₹)</label>
+                        <input type="number" id="totalFeeAmount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                    <button type="submit" class="btn">Save Student Record</button>
+                    <button type="button" class="btn btn-secondary" id="clearForm">Clear Form</button>
+                </form>
+
+                <div class="data-backup">
+                    <button class="backup-btn export-btn" id="exportData">Export Data</button>
+                    <button class="backup-btn import-btn" id="importData">Import Data</button>
+                    <input type="file" id="importFile" style="display: none;" accept=".json">
+                </div>
+            </div>
+
+            <div class="data-section">
+                <div class="tabs">
+                    <div class="tab active" data-tab="students">Student Records</div>
+                    <div class="tab" data-tab="installments">Installment History</div>
+                </div>
+                
+                <div class="tab-content" id="studentsTab">
+                    <h2 class="section-title">Student Fee Records</h2>
+                    <div class="table-container">
+                        <table id="feeTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Total Fee</th>
+                                    <th>Paid</th>
+                                    <th>Pending</th>
+                                    <th>Status</th>
+                                    <th>Due Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feeTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                        <div id="emptyState" class="empty-state">
+                            <i>📊</i>
+                            <h3>No student records yet</h3>
+                            <p>Add student fee records using the form on the left</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="installmentsTab" style="display: none;">
+                    <h2 class="section-title">Installment History</h2>
+                    <div class="table-container">
+                        <table id="installmentTable">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Class</th>
+                                    <th>Installment Date</th>
+                                    <th>Amount</th>
+                                    <th>Remaining</th>
+                                </tr>
+                            </thead>
+                            <tbody id="installmentTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                        <div id="emptyInstallmentState" class="empty-state">
+                            <i>💰</i>
+                            <h3>No installment records yet</h3>
+                            <p>Add installment payments for students</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Golden Bird School Fee Management System &copy; 2023 | Data Protection: Multiple Backup System Active</p>
+        </footer>
+    </div>
+
+    <!-- Installment Modal -->
+    <div class="modal" id="installmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Installment Payment</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div id="installmentModalBody">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const feeForm = document.getElementById('feeForm');
+            const feeTableBody = document.getElementById('feeTableBody');
+            const clearFormBtn = document.getElementById('clearForm');
+            const emptyState = document.getElementById('emptyState');
+            const totalStudentsEl = document.getElementById('totalStudents');
+            const totalFeesEl = document.getElementById('totalFees');
+            const pendingFeesEl = document.getElementById('pendingFees');
+            const classButtons = document.querySelectorAll('.class-btn');
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const tabs = document.querySelectorAll('.tab');
+            const studentsTab = document.getElementById('studentsTab');
+            const installmentsTab = document.getElementById('installmentsTab');
+            const installmentTableBody = document.getElementById('installmentTableBody');
+            const emptyInstallmentState = document.getElementById('emptyInstallmentState');
+            const installmentModal = document.getElementById('installmentModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const installmentModalBody = document.getElementById('installmentModalBody');
+            const exportDataBtn = document.getElementById('exportData');
+            const importDataBtn = document.getElementById('importData');
+            const importFileInput = document.getElementById('importFile');
+
+            // Data storage keys
+            const STUDENTS_KEY = 'goldenBirdStudents_v2';
+            const INSTALLMENTS_KEY = 'goldenBirdInstallments_v2';
+            const BACKUP_KEY = 'goldenBirdBackup_v2';
+
+            // Initialize students and installments from localStorage with backup recovery
+            let students = loadDataWithBackup(STUDENTS_KEY);
+            let installments = loadDataWithBackup(INSTALLMENTS_KEY);
+            
+            let currentClass = 'all';
+            let currentTab = 'students';
+            let currentStudentId = null;
+
+            // Initialize classes if not exists
+            function initializeDataStructure() {
+                if (!students || Object.keys(students).length === 0) {
+                    students = {};
+                    for (let i = 1; i <= 8; i++) {
+                        students[i] = [];
+                    }
+                    saveData(STUDENTS_KEY, students);
+                }
+                
+                if (!installments || Object.keys(installments).length === 0) {
+                    installments = {};
+                    for (let i = 1; i <= 8; i++) {
+                        installments[i] = [];
+                    }
+                    saveData(INSTALLMENTS_KEY, installments);
+                }
+            }
+
+            // Load data with backup recovery
+            function loadDataWithBackup(key) {
+                let data = JSON.parse(localStorage.getItem(key));
+                
+                // If primary data is missing, try to recover from backup
+                if (!data) {
+                    console.log(`Primary data for ${key} not found, attempting backup recovery...`);
+                    data = JSON.parse(localStorage.getItem(`${key}_backup`));
+                    
+                    if (data) {
+                        console.log(`Backup data recovered for ${key}`);
+                        // Restore backup to primary
+                        saveData(key, data);
+                    }
+                } else {
+                    // Create/update backup
+                    saveData(`${key}_backup`, data);
+                }
+                
+                return data;
+            }
+
+            // Save data with dual storage (primary + backup)
+            function saveData(key, data) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(data));
+                    localStorage.setItem(`${key}_backup`, JSON.stringify(data));
+                    console.log(`Data saved successfully to ${key} and backup`);
+                    return true;
+                } catch (e) {
+                    console.error('Error saving data:', e);
+                    alert('Error saving data. Please try exporting your data as a backup.');
+                    return false;
+                }
+            }
+
+            // Initialize data structures
+            initializeDataStructure();
+
+            // Display existing students
+            renderStudents();
+            updateStats();
+            renderInstallments();
+
+            // Form submit event
+            feeForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const studentName = document.getElementById('studentName').value;
+                const studentClass = document.getElementById('studentClass').value;
+                const totalFeeAmount = document.getElementById('totalFeeAmount').value;
+                const dueDate = document.getElementById('dueDate').value;
+
+                // Create student object
+                const student = {
+                    id: Date.now(), // Simple unique ID
+                    name: studentName,
+                    class: studentClass,
+                    totalFee: parseInt(totalFeeAmount),
+                    paidAmount: 0,
+                    pendingAmount: parseInt(totalFeeAmount),
+                    status: 'pending',
+                    dueDate: dueDate,
+                    installments: []
+                };
+
+                // Add to students array for the specific class
+                students[studentClass].push(student);
+
+                // Save to localStorage with backup
+                if (saveData(STUDENTS_KEY, students)) {
+                    // Update UI
+                    renderStudents();
+                    updateStats();
+
+                    // Reset form
+                    feeForm.reset();
+                    
+                    // Show success message
+                    showNotification(`Student ${studentName} added successfully!`, 'success');
+                }
+            });
+
+            // Clear form
+            clearFormBtn.addEventListener('click', function() {
+                feeForm.reset();
+            });
+
+            // Class filter buttons
+            classButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    classButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentClass = this.getAttribute('data-class');
+                    renderStudents();
+                });
+            });
+
+            // Search functionality
+            searchBtn.addEventListener('click', function() {
+                renderStudents();
+            });
+
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    renderStudents();
+                }
+            });
+
+            // Tab switching
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentTab = this.getAttribute('data-tab');
+                    
+                    if (currentTab === 'students') {
+                        studentsTab.style.display = 'block';
+                        installmentsTab.style.display = 'none';
+                    } else {
+                        studentsTab.style.display = 'none';
+                        installmentsTab.style.display = 'block';
+                    }
+                });
+            });
+
+            // Close modal
+            closeModalBtn.addEventListener('click', function() {
+                installmentModal.style.display = 'none';
+            });
+
+            // Export data
+            exportDataBtn.addEventListener('click', function() {
+                const dataToExport = {
+                    students: students,
+                    installments: installments,
+                    exportDate: new Date().toISOString(),
+                    version: '2.0'
+                };
+                
+                const dataStr = JSON.stringify(dataToExport, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `golden_bird_school_data_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                showNotification('Data exported successfully!', 'success');
+            });
+
+            // Import data
+            importDataBtn.addEventListener('click', function() {
+                importFileInput.click();
+            });
+
+            importFileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const importedData = JSON.parse(e.target.result);
+                        
+                        if (importedData.students && importedData.installments) {
+                            if (confirm('This will replace all current data. Are you sure?')) {
+                                students = importedData.students;
+                                installments = importedData.installments;
+                                
+                                // Save imported data
+                                saveData(STUDENTS_KEY, students);
+                                saveData(INSTALLMENTS_KEY, installments);
+                                
+                                // Update UI
+                                renderStudents();
+                                renderInstallments();
+                                updateStats();
+                                
+                                showNotification('Data imported successfully!', 'success');
+                            }
+                        } else {
+                            alert('Invalid data file. Please select a valid export file.');
+                        }
+                    } catch (error) {
+                        alert('Error reading file. Please make sure it is a valid JSON file.');
+                        console.error('Import error:', error);
+                    }
+                };
+                reader.readAsText(file);
+                
+                // Reset file input
+                importFileInput.value = '';
+            });
+
+            // Render students to table
+            function renderStudents() {
+                let allStudents = [];
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                if (currentClass === 'all') {
+                    for (let i = 1; i <= 8; i++) {
+                        if (students[i]) {
+                            allStudents = allStudents.concat(students[i]);
+                        }
+                    }
+                } else {
+                    allStudents = students[currentClass] || [];
+                }
+                
+                // Filter by search term if provided
+                if (searchTerm) {
+                    allStudents = allStudents.filter(student => 
+                        student.name.toLowerCase().includes(searchTerm)
+                    );
+                }
+
+                if (allStudents.length === 0) {
+                    feeTableBody.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+                
+                feeTableBody.innerHTML = allStudents.map(student => `
+                    <tr>
+                        <td>${student.name}</td>
+                        <td>${student.class}${getOrdinalSuffix(student.class)} Class</td>
+                        <td>₹${student.totalFee}</td>
+                        <td>₹${student.paidAmount}</td>
+                        <td>₹${student.pendingAmount}</td>
+                        <td class="${student.status === 'paid' ? 'paid' : 'pending'}">${student.status === 'paid' ? 'Paid' : 'Pending'}</td>
+                        <td>${formatDate(student.dueDate)}</td>
+                        <td class="actions">
+                            <button class="action-btn installment-btn" onclick="openInstallmentModal(${student.id}, ${student.class})">Add Installment</button>
+                            <button class="action-btn edit-btn" onclick="editStudent(${student.id}, ${student.class})">Edit</button>
+                            <button class="action-btn delete-btn" onclick="deleteStudent(${student.id}, ${student.class})">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // Render installments to table
+            function renderInstallments() {
+                let allInstallments = [];
+                
+                for (let i = 1; i <= 8; i++) {
+                    if (installments[i]) {
+                        installments[i].forEach(installment => {
+                            allInstallments.push({
+                                ...installment,
+                                class: i
+                            });
+                        });
+                    }
+                }
+                
+                if (allInstallments.length === 0) {
+                    installmentTableBody.innerHTML = '';
+                    emptyInstallmentState.style.display = 'block';
+                    return;
+                }
+
+                emptyInstallmentState.style.display = 'none';
+                
+                installmentTableBody.innerHTML = allInstallments.map(installment => `
+                    <tr>
+                        <td>${installment.studentName}</td>
+                        <td>${installment.class}${getOrdinalSuffix(installment.class)} Class</td>
+                        <td>${formatDate(installment.date)}</td>
+                        <td>₹${installment.amount}</td>
+                        <td>₹${installment.remaining}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // Update statistics
+            function updateStats() {
+                let totalStudents = 0;
+                let totalFees = 0;
+                let pendingFees = 0;
+                
+                for (let i = 1; i <= 8; i++) {
+                    if (students[i]) {
+                        totalStudents += students[i].length;
+                        students[i].forEach(student => {
+                            totalFees += student.paidAmount;
+                            pendingFees += student.pendingAmount;
+                        });
+                    }
+                }
+                
+                totalStudentsEl.textContent = totalStudents;
+                totalFeesEl.textContent = `₹${totalFees}`;
+                pendingFeesEl.textContent = `₹${pendingFees}`;
+            }
+
+            // Helper function to get ordinal suffix
+            function getOrdinalSuffix(i) {
+                const j = i % 10,
+                      k = i % 100;
+                if (j === 1 && k !== 11) return "st";
+                if (j === 2 && k !== 12) return "nd";
+                if (j === 3 && k !== 13) return "rd";
+                return "th";
+            }
+
+            // Helper function to format date
+            function formatDate(dateString) {
+                const options = { year: 'numeric', month: 'short', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString('en-IN', options);
+            }
+
+            // Show notification
+            function showNotification(message, type) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.textContent = message;
+                notification.style.position = 'fixed';
+                notification.style.top = '20px';
+                notification.style.right = '20px';
+                notification.style.padding = '15px 20px';
+                notification.style.borderRadius = '5px';
+                notification.style.color = 'white';
+                notification.style.fontWeight = '600';
+                notification.style.zIndex = '10000';
+                notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                notification.style.transition = 'all 0.3s ease';
+                
+                if (type === 'success') {
+                    notification.style.background = 'linear-gradient(135deg, var(--success) 0%, #27ae60 100%)';
+                } else if (type === 'error') {
+                    notification.style.background = 'linear-gradient(135deg, var(--danger) 0%, #c0392b 100%)';
+                } else {
+                    notification.style.background = 'linear-gradient(135deg, var(--info) 0%, #2980b9 100%)';
+                }
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateX(100px)';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+
+            // Open installment modal
+            window.openInstallmentModal = function(studentId, classId) {
+                currentStudentId = studentId;
+                const student = students[classId].find(s => s.id === studentId);
+                
+                if (student) {
+                    installmentModalBody.innerHTML = `
+                        <p><strong>Student:</strong> ${student.name}</p>
+                        <p><strong>Class:</strong> ${classId}${getOrdinalSuffix(classId)} Class</p>
+                        <p><strong>Total Fee:</strong> ₹${student.totalFee}</p>
+                        <p><strong>Already Paid:</strong> ₹${student.paidAmount}</p>
+                        <p><strong>Pending Amount:</strong> ₹${student.pendingAmount}</p>
+                        
+                        <div class="installment-history">
+                            <h3>Installment History</h3>
+                            ${student.installments.length > 0 ? 
+                                student.installments.map(installment => `
+                                    <div class="installment-item">
+                                        <span>${formatDate(installment.date)}</span>
+                                        <span>₹${installment.amount}</span>
+                                    </div>
+                                `).join('') : 
+                                '<p>No installments recorded yet</p>'
+                            }
+                        </div>
+                        
+                        <div class="installment-form">
+                            <input type="number" id="installmentAmount" placeholder="Enter installment amount" max="${student.pendingAmount}">
+                            <button class="btn" onclick="addInstallment(${classId})">Add Payment</button>
+                        </div>
+                    `;
+                    
+                    installmentModal.style.display = 'flex';
+                }
+            };
+
+            // Add installment
+            window.addInstallment = function(classId) {
+                const installmentAmount = parseInt(document.getElementById('installmentAmount').value);
+                const student = students[classId].find(s => s.id === currentStudentId);
+                
+                if (!installmentAmount || installmentAmount <= 0) {
+                    alert('Please enter a valid installment amount');
+                    return;
+                }
+                
+                if (installmentAmount > student.pendingAmount) {
+                    alert('Installment amount cannot be more than pending amount');
+                    return;
+                }
+                
+                // Update student record
+                student.paidAmount += installmentAmount;
+                student.pendingAmount -= installmentAmount;
+                
+                if (student.pendingAmount === 0) {
+                    student.status = 'paid';
+                }
+                
+                // Add installment to student record
+                const installmentDate = new Date().toISOString().split('T')[0];
+                student.installments.push({
+                    date: installmentDate,
+                    amount: installmentAmount
+                });
+                
+                // Add to installments record
+                installments[classId].push({
+                    studentId: currentStudentId,
+                    studentName: student.name,
+                    date: installmentDate,
+                    amount: installmentAmount,
+                    remaining: student.pendingAmount
+                });
+                
+                // Save to localStorage with backup
+                if (saveData(STUDENTS_KEY, students) && saveData(INSTALLMENTS_KEY, installments)) {
+                    // Update UI
+                    renderStudents();
+                    renderInstallments();
+                    updateStats();
+                    
+                    // Close modal
+                    installmentModal.style.display = 'none';
+                    
+                    showNotification(`Installment of ₹${installmentAmount} added successfully for ${student.name}`, 'success');
+                }
+            };
+
+            // Delete student function (needs to be global for onclick)
+            window.deleteStudent = function(id, classId) {
+                if (confirm('Are you sure you want to delete this student record?')) {
+                    students[classId] = students[classId].filter(student => student.id !== id);
+                    
+                    // Also remove related installments
+                    installments[classId] = installments[classId].filter(installment => installment.studentId !== id);
+                    
+                    // Save to localStorage with backup
+                    if (saveData(STUDENTS_KEY, students) && saveData(INSTALLMENTS_KEY, installments)) {
+                        renderStudents();
+                        renderInstallments();
+                        updateStats();
+                        showNotification('Student record deleted successfully', 'success');
+                    }
+                }
+            };
+
+            // Edit student function (needs to be global for onclick)
+            window.editStudent = function(id, classId) {
+                const student = students[classId].find(s => s.id === id);
+                if (student) {
+                    document.getElementById('studentName').value = student.name;
+                    document.getElementById('studentClass').value = student.class;
+                    document.getElementById('totalFeeAmount').value = student.totalFee;
+                    document.getElementById('dueDate').value = student.dueDate;
+                    
+                    // Remove the student from the array
+                    students[classId] = students[classId].filter(s => s.id !== id);
+                    
+                    // Save changes
+                    saveData(STUDENTS_KEY, students);
+                    renderStudents();
+                    updateStats();
+                    
+                    showNotification('Student data loaded for editing', 'success');
+                }
+            };
+
+            // Auto-save backup every 30 seconds
+            setInterval(() => {
+                saveData(STUDENTS_KEY, students);
+                saveData(INSTALLMENTS_KEY, installments);
+                console.log('Auto-backup completed');
+            }, 30000);
+        });
+    </script>
+</body>
+</html>
